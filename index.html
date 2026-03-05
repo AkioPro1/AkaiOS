@@ -1,0 +1,51 @@
+<!doctype html>
+      </div>
+    </div>
+
+    <!-- Start menu -->
+    <div id="start" class="start-menu">
+      <div class="start-grid" id="startGrid">
+        <!-- tiles inserted by JS -->
+      </div>
+      <div class="start-footer">AkaiOS — minimal black & white</div>
+    </div>
+
+    <!-- Windows container (z-index controlled in JS) -->
+    <div id="windows" style="position:absolute;inset:0;pointer-events:none"></div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <div class="taskbar-inner">
+        <div id="startBtn" class="task-btn" title="Start">
+          <!-- simple akai logo -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="#fff" opacity="0.95"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#fff" stroke-opacity="0.55"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#fff" stroke-opacity="0.55"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#fff" opacity="0.95"/></svg>
+        </div>
+        <div id="pinned" style="display:flex;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * AkaiOS - Single page
+     ************************/
+
+    const state = {
+      wallpaperIndex: 0,
+      wallpapers: [
+        'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"900\"><rect width=\"100%\" height=\"100%\" fill=\"#0b0b0b\"/><g opacity=\"0.12\"><rect x=\"0\" y=\"0\" width=\"1600\" height=\"900\" fill=\"url(#g)\"/></g><defs><linearGradient id=\"g\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#111\"/><stop offset=\"1\" stop-color=\"#060606\"/></linearGradient></defs></svg>`),
+        'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1600\" height=\"900\"><rect width=\"100%\" height=\"100%\" fill=\"#070707\"/><circle cx=\"1200\" cy=\"300\" r=\"260\" fill=\"#0f0f0f\" opacity=\"0.2\"/></svg>`),
+        'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"100%\" height=\"100%\" fill=\"#0b0b0b\"/><g opacity=\"0.06\"><path d=\"M0 600 C300 400 900 700 1600 500 L1600 900 L0 900 Z\" fill=\"#fff\"/></g></svg>`)
+      ],
+      password: '1234',
+      nextWinZ: 10
+    }
+
+    // Elements
+    const boot = document.getElementById('boot')
+    const wall = document.getElementById('wall')
+    const startBtn = document.getElementById('startBtn')
+    const startMenu = document.getElementById('start')
+    const startGrid = document.getElementById('startGrid')
+    const iconsCont = document.getElementById('icons')
+    const windo
